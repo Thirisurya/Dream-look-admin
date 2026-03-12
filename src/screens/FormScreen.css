@@ -1,0 +1,28 @@
+/* Shared styles for form based screens like Shipping, Payment */
+.form-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.radio-item input[type="radio"] {
+    transform: scale(1.2);
+}
+
+.radio-item label {
+    font-size: 1.1rem;
+    cursor: pointer;
+}

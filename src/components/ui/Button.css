@@ -1,0 +1,123 @@
+/* Button Premium Styles */
+.ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 500;
+    transition: var(--transition);
+    border-radius: var(--radius);
+    gap: 0.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.ui-button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.ui-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--text-light) !important;
+    color: var(--white) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Spinner */
+.spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Variants */
+.ui-button-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.ui-button-primary:hover:not(:disabled) {
+    background-color: var(--accent-color);
+    /* Gold hover */
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.ui-button-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.ui-button-secondary:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.ui-button-accent {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    /* Contrast check: gold bg, dark text */
+    font-weight: 700;
+}
+
+.ui-button-accent:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.4);
+}
+
+.ui-button-ghost {
+    background-color: transparent;
+    color: var(--text-main);
+    padding: 0;
+    /* Minimal padding for link-like behavior */
+    height: auto;
+    border-radius: 0;
+    border-bottom: 1px solid transparent;
+}
+
+.ui-button-ghost:hover:not(:disabled) {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+    background-color: transparent;
+}
+
+/* Sizes */
+.ui-button-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+}
+
+.ui-button-md {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+}
+
+.ui-button-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ui-button-full {
+    width: 100%;
+    display: flex;
+}

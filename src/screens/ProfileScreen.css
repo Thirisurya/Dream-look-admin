@@ -1,0 +1,36 @@
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.profile-form-section h2,
+.profile-orders-section h2 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-light {
+    background-color: var(--light-gray);
+    color: var(--text-main);
+}
+
+.btn-light:hover {
+    background-color: var(--text-light);
+    color: var(--white);
+}
+
+@media (max-width: 900px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+}

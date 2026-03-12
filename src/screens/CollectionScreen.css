@@ -1,0 +1,77 @@
+/* Collection Screen Layout */
+.collection-page {
+    display: flex;
+    gap: 3rem;
+    padding-top: 1rem;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.collection-content {
+    flex: 1;
+    width: 100%;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.collection-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    position: relative;
+}
+
+.collection-title span {
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-left: 1rem;
+    font-family: var(--font-main);
+}
+
+.sort-options {
+    /* Optional: If we add sorting later */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Ensure product cards look good in this grid */
+.product-item {
+    height: 100%;
+}
+
+.no-products {
+    text-align: center;
+    padding: 4rem 0;
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+@media (max-width: 1024px) {
+    .collection-page {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .filter-sidebar {
+        /* Mobile handling for sidebar - usually a drawer or accordion */
+        width: 100%;
+        position: static;
+        max-height: none;
+    }
+}

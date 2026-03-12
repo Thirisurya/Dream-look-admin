@@ -1,0 +1,118 @@
+/* Product Card Premium Styling */
+.product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    /* Override default card border for cleaner look */
+    background: transparent;
+    /* Seamless integration */
+    box-shadow: none;
+    /* Remove default shadow, add on hover */
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    background: var(--white);
+}
+
+.card-img-wrapper {
+    overflow: hidden;
+    border-radius: var(--radius) var(--radius) 0 0;
+    position: relative;
+    /* padding-top: 100%; Removed to fix extra whitespace/height issue */
+    background: #f8fafc;
+    /* Placeholder bg */
+}
+
+/* Update JS to wrap image in div.card-img-wrapper if not already */
+.product-image {
+    width: 100%;
+    height: 300px;
+    /* Taller images */
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-bottom: none;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+    /* Subtle zoom */
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: var(--white);
+    border: 1px solid transparent;
+    border-top: none;
+    transition: border-color 0.3s;
+}
+
+.product-card:hover .product-info {
+    border-color: var(--light-border);
+}
+
+.product-name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color 0.3s;
+}
+
+.product-card:hover .product-name {
+    color: var(--accent-color);
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+.reviews {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.product-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--secondary-color);
+}
+
+.product-price {
+    font-family: var(--font-main);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+/* Button override within card */
+.product-card button {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover button {
+    opacity: 1;
+    transform: translateY(0);
+}

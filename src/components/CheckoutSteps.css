@@ -1,0 +1,30 @@
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+.step-item {
+    color: var(--text-light);
+}
+
+.step-item.active {
+    color: var(--accent-color);
+}
+
+.step-item a {
+    color: inherit;
+}
+
+.step-item span {
+    cursor: default;
+}
+
+.step-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--light-gray);
+    margin: 0 15px;
+}

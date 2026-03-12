@@ -1,0 +1,84 @@
+import { ORDERS_URL } from '../constants';
+import { apiSlice } from './apiSlice';
+
+export const ordersApiSlice = apiSlice.injectEndpoints({
+    endpoints: (builder) => ({
+        createOrder: builder.mutation({
+            query: (order) => ({
+                url: ORDERS_URL,
+                method: 'POST',
+                body: { ...order },
+            }),
+        }),
+        getOrderDetails: builder.query({
+            query: (orderId) => ({
+                url: `${ORDERS_URL}/${orderId}`,
+            }),
+            keepUnusedDataFor: 5,
+        }),
+        payOrder: builder.mutation({
+            query: ({ orderId, details }) => ({
+                url: `${ORDERS_URL}/${orderId}/pay`,
+                method: 'PUT',
+                body: { ...details },
+            }),
+        }),
+        getPaypalClientId: builder.query({
+            query: () => ({
+                url: '/api/config/paypal',
+            }),
+            keepUnusedDataFor: 5,
+        }),
+        getMyOrders: builder.query({
+            query: () => ({
+                url: `${ORDERS_URL}/myorders`,
+            }),
+            keepUnusedDataFor: 5,
+        }),
+        getOrders: builder.query({
+            query: () => ({
+                url: ORDERS_URL,
+            }),
+            keepUnusedDataFor: 5,
+        }),
+        getOrderStats: builder.query({
+            query: () => ({
+                url: `${ORDERS_URL}/stats`,
+            }),
+            keepUnusedDataFor: 5,
+        }),
+        deliverOrder: builder.mutation({
+            query: (orderId) => ({
+                url: `${ORDERS_URL}/${orderId}/deliver`,
+                method: 'PUT',
+            }),
+        }),
+        updateOrderStatus: builder.mutation({
+            query: ({ orderId, statusData }) => ({
+                url: `${ORDERS_URL}/${orderId}/status`,
+                method: 'PUT',
+                body: { ...statusData },
+            }),
+        }),
+        processOrderReturn: builder.mutation({
+            query: ({ orderId, actionData }) => ({
+                url: `${ORDERS_URL}/${orderId}/return/process`,
+                method: 'PUT',
+                body: { ...actionData },
+            }),
+        }),
+    }),
+});
+
+export const {
+    useCreateOrderMutation,
+    useGetOrderDetailsQuery,
+    usePayOrderMutation,
+    useGetPaypalClientIdQuery,
+    useGetMyOrdersQuery,
+    useGetOrdersQuery,
+    useDeliverOrderMutation,
+    useGetOrderStatsQuery,
+    useUpdateOrderStatusMutation,
+    useProcessOrderReturnMutation,
+} = ordersApiSlice;

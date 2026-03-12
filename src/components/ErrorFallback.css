@@ -1,0 +1,59 @@
+.error-page-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    /* Occupy most of the screen */
+    padding: 2rem;
+    background-color: var(--color-background);
+    text-align: center;
+}
+
+.error-content {
+    max-width: 600px;
+    background: var(--color-surface);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+}
+
+.error-title {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.error-message {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+    font-size: var(--text-lg);
+}
+
+.error-details {
+    background: #f1f5f9;
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    overflow-x: auto;
+    border-left: 4px solid var(--color-error);
+}
+
+.error-code {
+    color: var(--color-error);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.error-stack {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    white-space: pre-wrap;
+}
+
+.error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
