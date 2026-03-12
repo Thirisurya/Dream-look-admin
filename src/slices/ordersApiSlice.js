@@ -1,4 +1,4 @@
-import { ORDERS_URL } from '../constants';
+import { ORDERS_URL, PAYPAL_URL } from '../constants';
 import { apiSlice } from './apiSlice';
 
 export const ordersApiSlice = apiSlice.injectEndpoints({
@@ -25,7 +25,7 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
         }),
         getPaypalClientId: builder.query({
             query: () => ({
-                url: '/api/config/paypal',
+                url: PAYPAL_URL,
             }),
             keepUnusedDataFor: 5,
         }),

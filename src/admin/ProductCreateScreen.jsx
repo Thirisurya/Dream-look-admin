@@ -4,9 +4,10 @@ import { useCreateProductMutation } from '../slices/productsApiSlice';
 import { useToast } from '../components/ui/Toast';
 import { useSelector } from 'react-redux';
 import { FaPlus, FaCloudUploadAlt } from 'react-icons/fa';
+import { BASE_URL } from '../constants';
 import './ProductCreateScreen.css';
 
-const UPLOAD_URL = '/api/upload';
+const UPLOAD_URL = `${BASE_URL}/api/upload`;
 
 const ProductCreateScreen = () => {
     const navigate = useNavigate();

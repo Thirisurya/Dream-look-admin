@@ -4,9 +4,10 @@ import { useGetProductDetailsQuery, useUpdateProductMutation } from '../slices/p
 import { useToast } from '../components/ui/Toast';
 import { useSelector } from 'react-redux';
 import { FaEdit, FaCloudUploadAlt } from 'react-icons/fa';
+import { BASE_URL } from '../constants';
 import './ProductCreateScreen.css'; // Reusing the exact same UI styles
 
-const UPLOAD_URL = '/api/upload';
+const UPLOAD_URL = `${BASE_URL}/api/upload`;
 
 const ProductEditScreen = () => {
     const { id: productId } = useParams();
